@@ -11,7 +11,8 @@
         "guzzlehttp/guzzle": "^7.10",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.3",
-        "laravel/tinker": "^2.10.1"
+        "laravel/tinker": "^2.10.1",
+        "league/flysystem-aws-s3-v3": "^3.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -42,6 +43,10 @@
             "@php artisan migrate --force",
             "npm install",
             "npm run build"
+        ],
+        "deploy": [
+            "@php artisan migrate --force",
+            "@php artisan db:seed --class=AdminUserSeeder --force"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
