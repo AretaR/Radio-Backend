@@ -14,6 +14,11 @@ class DatabaseSeeder extends Seeder
         // ── Admin User ────────────────────────────────────────────────────────
         $this->call(AdminUserSeeder::class);
 
+        // ── App Settings ──────────────────────────────────────────────────────
+        // Core settings (news source, contact info, etc.) are required in every
+        // environment, so seed them before the demo-data guard below.
+        $this->seedSettings();
+
         // ── Demo Data ─────────────────────────────────────────────────────────
         // Only seed placeholder stations/streams/settings outside production,
         // or when SEED_DEMO_DATA=true is explicitly set.
@@ -74,7 +79,13 @@ class DatabaseSeeder extends Seeder
             'metadata_url'     => 'https://stream.your-radio.com/status-json.xsl',
         ]);
 
-        // ── App Settings ───────────────────────────────────────────────────────
+    }
+
+    /**
+     * Seed application settings that are required in every environment.
+     */
+    private function seedSettings(): void
+    {
         $settings = [
             // General
             ['key' => 'app_name',           'value' => 'Radio App',          'type' => 'string',  'group' => 'general', 'label' => 'App Name'],
