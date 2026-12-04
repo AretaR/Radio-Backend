@@ -5,25 +5,24 @@ namespace Database\Seeders;
 use App\Models\AppSetting;
 use App\Models\RadioStation;
 use App\Models\StreamConfig;
-use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
         // ── Admin User ────────────────────────────────────────────────────────
-        User::updateOrCreate(
-            ['email' => 'admin@radioapp.com'],
-            [
-                'name'     => 'Admin',
-                'email'    => 'admin@radioapp.com',
-                'password' => Hash::make('password'),
-            ]
-        );
+        $this->call(AdminUserSeeder::class);
 
-        // ── Radio Stations ─────────────────────────────────────────────────────
+        // ── Demo Data ─────────────────────────────────────────────────────────
+        // Only seed placeholder stations/streams/settings outside production,
+        // or when SEED_DEMO_DATA=true is explicitly set.
+        if (! app()->environment('local', 'testing') && ! config('app.admin.seed_demo_data')) {
+            $this->command?->info('Skipping demo data (set SEED_DEMO_DATA=true to enable).');
+
+            return;
+        }
+
         $fm = RadioStation::updateOrCreate(['slug' => 'radio-fm'], [
             'name'        => 'Radio FM',
             'tagline'     => 'Your #1 FM Station',

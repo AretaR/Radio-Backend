@@ -54,6 +54,43 @@ In order to ensure that the Laravel community is welcoming to all, please review
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
+## Deployment (Laravel Cloud)
+
+1. Set these environment variables in the Laravel Cloud dashboard:
+
+   ```
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://bpa.radio.ki
+   ADMIN_NAME=Admin
+   ADMIN_EMAIL=admin@radioapp.com
+   ADMIN_PASSWORD=<a strong password>
+   ```
+
+   `ADMIN_PASSWORD` is required for the seeder to create the admin account.
+   Leave it empty to skip admin creation. Never commit real secrets.
+
+2. Add these deploy commands (Laravel Cloud ignores `.nixpacks.toml`, which
+   is a Railway file):
+
+   ```bash
+   php artisan migrate --force
+   php artisan db:seed --class=AdminUserSeeder --force
+   ```
+
+   Or run the bundled Composer script:
+
+   ```bash
+   composer deploy
+   ```
+
+3. Log in at `/admin/login` with `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+
+The `AdminUserSeeder` is idempotent: it updates the account matching
+`ADMIN_EMAIL` and resets its password to `ADMIN_PASSWORD` on every deploy.
+Demo stations/settings are only seeded in local/testing or when
+`SEED_DEMO_DATA=true`.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

@@ -107,6 +107,24 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Admin Account Seeding
+    |--------------------------------------------------------------------------
+    |
+    | These values are used by the AdminUserSeeder to create or update the
+    | first admin account on deploy. The password is never committed; set
+    | ADMIN_PASSWORD in the environment to enable seeding.
+    |
+    */
+
+    'admin' => [
+        'name' => env('ADMIN_NAME', 'Admin'),
+        'email' => env('ADMIN_EMAIL', 'admin@radioapp.com'),
+        'password' => env('ADMIN_PASSWORD'),
+        'seed_demo_data' => (bool) env('SEED_DEMO_DATA', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Maintenance Mode Driver
     |--------------------------------------------------------------------------
     |
