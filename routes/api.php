@@ -1,11 +1,16 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAnalyticsController;
+use App\Http\Controllers\Admin\AdminNotificationController;
+use App\Http\Controllers\Admin\AdminSettingsController;
+use App\Http\Controllers\Admin\AdminStationController;
+use App\Http\Controllers\Admin\AdminStreamController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DeviceTokenController;
+use App\Http\Controllers\Api\NewsController;
 use App\Http\Controllers\Api\NowPlayingController;
 use App\Http\Controllers\Api\SettingsController;
 use App\Http\Controllers\Api\StationController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -29,6 +34,10 @@ Route::prefix('v1')->middleware(['api', 'throttle:60,1'])->group(function () {
     // Live Metadata
     Route::get('/now-playing/{stream}', [NowPlayingController::class, 'show']);
 
+    // News (proxied from the WordPress site configured in app settings)
+    Route::get('/news', [NewsController::class, 'index']);
+    Route::get('/news/{identifier}', [NewsController::class, 'show'])->where('identifier', '[^/]+');
+
     // App Settings
     Route::get('/settings', [SettingsController::class, 'index']);
 
@@ -48,21 +57,21 @@ Route::prefix('v1')->middleware(['api', 'throttle:60,1'])->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
 
         // Station Management
-        Route::apiResource('stations', \App\Http\Controllers\Admin\AdminStationController::class);
-        Route::post('stations/{station}/logo', [\App\Http\Controllers\Admin\AdminStationController::class, 'uploadLogo']);
+        Route::apiResource('stations', AdminStationController::class);
+        Route::post('stations/{station}/logo', [AdminStationController::class, 'uploadLogo']);
 
         // Stream Management
-        Route::apiResource('streams', \App\Http\Controllers\Admin\AdminStreamController::class);
+        Route::apiResource('streams', AdminStreamController::class);
 
         // Push Notifications
-        Route::apiResource('notifications', \App\Http\Controllers\Admin\AdminNotificationController::class);
-        Route::post('notifications/{notification}/send', [\App\Http\Controllers\Admin\AdminNotificationController::class, 'send']);
+        Route::apiResource('notifications', AdminNotificationController::class);
+        Route::post('notifications/{notification}/send', [AdminNotificationController::class, 'send']);
 
         // App Settings
-        Route::get('settings', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'index']);
-        Route::put('settings', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'update']);
+        Route::get('settings', [AdminSettingsController::class, 'index']);
+        Route::put('settings', [AdminSettingsController::class, 'update']);
 
         // Analytics
-        Route::get('analytics', [\App\Http\Controllers\Admin\AdminAnalyticsController::class, 'index']);
+        Route::get('analytics', [AdminAnalyticsController::class, 'index']);
     });
 });

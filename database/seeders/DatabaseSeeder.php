@@ -112,7 +112,9 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($settings as $setting) {
-            AppSetting::updateOrCreate(['key' => $setting['key']], $setting);
+            // Only create missing settings so deployments never overwrite values
+            // configured through the admin panel (e.g. wp_site_url).
+            AppSetting::firstOrCreate(['key' => $setting['key']], $setting);
         }
     }
 }
