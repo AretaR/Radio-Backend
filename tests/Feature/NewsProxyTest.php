@@ -17,6 +17,7 @@ class NewsProxyTest extends TestCase
         parent::setUp();
 
         Cache::flush();
+        AppSetting::query()->delete();
     }
 
     public function test_it_proxies_news_from_the_configured_wordpress_site(): void
